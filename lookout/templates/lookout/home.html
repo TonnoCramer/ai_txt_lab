@@ -1,0 +1,33 @@
+{% extends "lookout/base.html" %}
+
+{% block title %}Lookout{% endblock %}
+
+{% block content %}
+<section class="intro-section" aria-labelledby="intro-title">
+    <p class="eyebrow">Human and AI</p>
+    <h1 id="intro-title">Ways of relating</h1>
+    <p class="placeholder">Reflective introduction forthcoming.</p>
+</section>
+
+<section aria-labelledby="project-title">
+    <p class="eyebrow">The experiment</p>
+    <h2 id="project-title">Project</h2>
+    <p class="placeholder">Project description and objective forthcoming.</p>
+    <ul class="text-links" aria-label="Project pages">
+        <li><a href="{% url 'lookout:analysis' %}">Analysis</a></li>
+        <li><a href="{% url 'lookout:visualisation' %}">Visualisation</a></li>
+    </ul>
+</section>
+
+<section aria-labelledby="resources-title">
+    <p class="eyebrow">Reference points</p>
+    <h2 id="resources-title">Research resources</h2>
+    <div class="resource-grid">
+        <a class="resource-card" href="{% url 'lookout:resource-robots' %}"><span>robots.txt</span></a>
+        <a class="resource-card" href="{% url 'lookout:resource-llms' %}"><span>llms.txt</span></a>
+        <a class="resource-card" href="{% url 'lookout:resource-ai' %}"><span>ai.txt</span></a>
+        <a class="resource-card" href="{% url 'lookout:resource-security' %}"><span>/.well-known/security.txt</span></a>
+        <a class="resource-card" href="{% url 'lookout:resource-schema' %}"><span>schema.org</span><small>Structured data</small></a>
+    </div>
+</section>
+{% endblock %}

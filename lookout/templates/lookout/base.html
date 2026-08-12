@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Lookout research project">
+    <title>{% block title %}Lookout{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'lookout/css/site.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="site-name" href="{% url 'lookout:home' %}">Lookout</a>
+            <nav aria-label="Primary navigation">
+                <ul class="nav-list">
+                    <li><a href="{% url 'lookout:analysis' %}">Analysis</a></li>
+                    <li><a href="{% url 'lookout:visualisation' %}">Visualisation</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="shell">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell">Lookout research project</div>
+    </footer>
+</body>
+</html>
