@@ -9,12 +9,8 @@ def experiment(request):
     return render(request, "lookout/experiment.html")
 
 
-def analysis(request):
-    return render(request, "lookout/analysis.html")
-
-
-def visualisation(request):
-    return render(request, "lookout/visualisation.html")
+def findings(request):
+    return render(request, "lookout/findings.html")
 
 
 def robots(request):
