@@ -1,0 +1,35 @@
+{% extends "lookout/base.html" %}
+
+{% block title %}The experiment | Lookout{% endblock %}
+
+{% block content %}
+<article class="page-intro" aria-labelledby="experiment-title">
+    <header>
+        <p class="eyebrow">Project overview</p>
+        <h1 id="experiment-title">The experiment</h1>
+        <p class="placeholder">A short introduction to the experiment will be added here.</p>
+    </header>
+
+    <section aria-labelledby="objective-title">
+        <h2 id="objective-title">Project objective</h2>
+        <p class="placeholder">Project objective forthcoming.</p>
+    </section>
+
+    <section aria-labelledby="approach-title">
+        <h2 id="approach-title">Research approach</h2>
+        <p class="placeholder">Research approach forthcoming.</p>
+    </section>
+
+    <section aria-labelledby="limitations-title">
+        <h2 id="limitations-title">Limitations and uncertainty</h2>
+        <p class="placeholder">Limitations and uncertainty forthcoming.</p>
+    </section>
+
+    <nav aria-label="Explore the experiment">
+        <ul class="text-links">
+            <li><a href="{% url 'lookout:analysis' %}">Analysis</a></li>
+            <li><a href="{% url 'lookout:visualisation' %}">Visualisation</a></li>
+        </ul>
+    </nav>
+</article>
+{% endblock %}

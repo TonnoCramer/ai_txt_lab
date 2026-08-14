@@ -5,6 +5,10 @@ def home(request):
     return render(request, "lookout/home.html")
 
 
+def experiment(request):
+    return render(request, "lookout/experiment.html")
+
+
 def analysis(request):
     return render(request, "lookout/analysis.html")
 

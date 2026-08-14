@@ -6,31 +6,32 @@ app_name = "lookout"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("experiment/", views.experiment, name="experiment"),
     path("analysis/", views.analysis, name="analysis"),
     path("visualisation/", views.visualisation, name="visualisation"),
     path(
-        "resources/robots.txt/",
+        "messengers/robots.txt/",
         views.robots,
-        name="resource-robots",
+        name="messenger-robots",
     ),
     path(
-        "resources/llms.txt/",
+        "messengers/llms.txt/",
         views.llms,
-        name="resource-llms",
+        name="messenger-llms",
     ),
     path(
-        "resources/ai.txt/",
+        "messengers/ai.txt/",
         views.ai,
-        name="resource-ai",
+        name="messenger-ai",
     ),
     path(
-        "resources/security.txt/",
+        "messengers/security.txt/",
         views.security,
-        name="resource-security",
+        name="messenger-security",
     ),
     path(
-        "resources/schema.org/",
+        "messengers/schema.org/",
         views.schema,
-        name="resource-schema",
+        name="messenger-schema",
     ),
 ]

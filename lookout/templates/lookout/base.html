@@ -7,16 +7,53 @@
     <meta name="description" content="Lookout research project">
     <title>{% block title %}Lookout{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'lookout/css/site.css' %}">
+    <script src="{% static 'lookout/js/navigation.js' %}" defer></script>
 </head>
 <body>
     <header class="site-header">
         <div class="shell header-inner">
             <a class="site-name" href="{% url 'lookout:home' %}">Lookout</a>
-            <nav aria-label="Primary navigation">
+            <nav class="desktop-navigation" aria-label="Primary navigation">
                 <ul class="nav-list">
+                    <li><a href="{% url 'lookout:home' %}">Home</a></li>
+                    <li><a href="{% url 'lookout:experiment' %}">The experiment</a></li>
                     <li><a href="{% url 'lookout:analysis' %}">Analysis</a></li>
                     <li><a href="{% url 'lookout:visualisation' %}">Visualisation</a></li>
+                    <li class="resources-menu" data-menu>
+                        <button class="menu-button" type="button" aria-expanded="false" aria-controls="desktop-resources" data-menu-button>
+                            The Messengers <span aria-hidden="true">▾</span>
+                        </button>
+                        <ul class="resources-dropdown" id="desktop-resources" data-menu-panel hidden>
+                            <li><a href="{% url 'lookout:messenger-robots' %}">robots.txt</a></li>
+                            <li><a href="{% url 'lookout:messenger-llms' %}">llms.txt</a></li>
+                            <li><a href="{% url 'lookout:messenger-ai' %}">ai.txt</a></li>
+                            <li><a href="{% url 'lookout:messenger-security' %}">security.txt</a></li>
+                            <li><a href="{% url 'lookout:messenger-schema' %}">schema.org</a></li>
+                        </ul>
+                    </li>
                 </ul>
+            </nav>
+            <nav class="mobile-navigation" aria-label="Mobile navigation" data-menu>
+                <button class="hamburger-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" data-menu-button>
+                    <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span>Menu</span>
+                </button>
+                <div class="mobile-menu" id="mobile-menu" data-menu-panel hidden>
+                    <ul class="mobile-primary-links">
+                        <li><a href="{% url 'lookout:home' %}">Home</a></li>
+                        <li><a href="{% url 'lookout:experiment' %}">The experiment</a></li>
+                        <li><a href="{% url 'lookout:analysis' %}">Analysis</a></li>
+                        <li><a href="{% url 'lookout:visualisation' %}">Visualisation</a></li>
+                    </ul>
+                    <p class="mobile-resources-label">The Messengers</p>
+                    <ul class="mobile-resource-links">
+                        <li><a href="{% url 'lookout:messenger-robots' %}">robots.txt</a></li>
+                        <li><a href="{% url 'lookout:messenger-llms' %}">llms.txt</a></li>
+                        <li><a href="{% url 'lookout:messenger-ai' %}">ai.txt</a></li>
+                        <li><a href="{% url 'lookout:messenger-security' %}">security.txt</a></li>
+                        <li><a href="{% url 'lookout:messenger-schema' %}">schema.org</a></li>
+                    </ul>
+                </div>
             </nav>
         </div>
     </header>
