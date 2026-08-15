@@ -12,7 +12,12 @@
 <body>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="site-name" href="{% url 'lookout:home' %}">Lookout</a>
+            <div class="site-identity">
+                <a class="site-name" href="{% url 'lookout:home' %}">Do You Read Me?</a>
+                <div class="experiment-identity">
+                    <p class="experiment-subtitle">A website-to-AI-bot experiment</p>
+                </div>
+            </div>
             <nav class="desktop-navigation" aria-label="Primary navigation">
                 <ul class="nav-list">
                     <li><a href="{% url 'lookout:home' %}">Home</a></li>
