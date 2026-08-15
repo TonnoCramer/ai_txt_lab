@@ -3,10 +3,19 @@
 {% block title %}robots.txt · Lookout{% endblock %}
 
 {% block content %}
-<article class="page-intro">
+<article class="page-intro messenger-page">
     <p class="eyebrow">Messenger</p>
-    <h1>robots.txt</h1>
-    <p class="placeholder">Messenger notes forthcoming.</p>
+    <h1>robots.txt — The Established Gatekeeper</h1>
+    <p class="messenger-status"><em>Status: IETF Standards Track · broadly adopted</em></p>
+    <div class="messenger-copy">
+        <p>The Robots Exclusion Protocol began in 1994 as a practical convention devised by Martijn Koster. In 2022 it became <a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309</a>, an official IETF Standards Track specification.</p>
+
+        <p>A website places <code>robots.txt</code> at the root of its domain. The file groups instructions by user agent and uses rules such as <code>Allow</code> and <code>Disallow</code> to indicate which paths a crawler may request. These instructions are voluntary: they guide cooperative crawlers but do not technically prevent access. Nor does <code>robots.txt</code> determine how information obtained elsewhere may be stored, licensed or used.</p>
+
+        <p>Adoption is extensive. <a href="https://developers.openai.com/api/docs/bots">OpenAI</a> documents separate controls for GPTBot, used for potential model training, and OAI-SearchBot, used for search. <a href="https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic</a>, <a href="https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers">Google</a> and <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity</a> also publish crawler identities and <code>robots.txt</code> instructions.</p>
+
+        <p>This makes <code>robots.txt</code> the most established messenger in the experiment. A request for the file shows that a bot looked for its instructions. It does not by itself prove that the bot followed them—or what it did with any content it subsequently accessed.</p>
+    </div>
     <a class="back-link" href="{% url 'lookout:home' %}#messengers-title">Back to the messengers</a>
 </article>
 {% endblock %}

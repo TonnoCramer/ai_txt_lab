@@ -3,10 +3,23 @@
 {% block title %}ai.txt · Lookout{% endblock %}
 
 {% block content %}
-<article class="page-intro">
+<article class="page-intro messenger-page">
     <p class="eyebrow">Messenger</p>
-    <h1>ai.txt</h1>
-    <p class="placeholder">Messenger notes forthcoming.</p>
+    <h1>ai.txt — A Policy File Still Taking Shape</h1>
+    <p class="messenger-status"><em>Status: experimental · independent Internet-Draft · limited demonstrated adoption</em></p>
+    <div class="messenger-copy">
+        <p>The name <code>ai.txt</code> has been used for more than one attempt to let websites express preferences about AI use. An early proposal promoted by Spawning in 2023 placed an <code>ai.txt</code> file at the root of a website, principally to communicate preferences concerning text-and-data mining.</p>
+
+        <p>A newer proposal, published in June 2026 as an <a href="https://www.ietf.org/archive/id/draft-car-ai-txt-wellknown-00.html">independent Internet-Draft</a>, describes <code>/.well-known/ai.txt</code> and a JSON equivalent, <code>/.well-known/ai.json</code>. It proposes signals covering activities such as training, inference, scraping, indexing and caching, together with licensing, attribution and user-agent-specific conditions.</p>
+
+        <p>These signals remain advisory. They express a website operator’s intentions but do not enforce them technically or create agreement about their legal effect.</p>
+
+        <p>The 2026 document uses the IETF Internet-Draft process, but it is not an IETF standard and has not been adopted as a working-group document. The IETF’s <a href="https://datatracker.ietf.org/wg/aipref/about/">AI Preferences working group</a> is pursuing a related but separate standardisation effort involving common preference vocabulary and ways to attach it to content.</p>
+
+        <p>Adoption of <code>ai.txt</code> by AI providers is presently unclear. The major provider documentation reviewed for this project describes <code>robots.txt</code> controls, but does not make a comparable commitment to discover or honour <code>ai.txt</code>.</p>
+
+        <p>Because its location, syntax and status are still developing, any experiment with <code>ai.txt</code> must state precisely which version and endpoint it publishes. A request can demonstrate discovery of that endpoint, but not acceptance or application of the policy it contains.</p>
+    </div>
     <a class="back-link" href="{% url 'lookout:home' %}#messengers-title">Back to the messengers</a>
 </article>
 {% endblock %}

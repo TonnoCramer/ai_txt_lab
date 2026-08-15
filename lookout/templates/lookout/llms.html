@@ -3,10 +3,21 @@
 {% block title %}llms.txt · Lookout{% endblock %}
 
 {% block content %}
-<article class="page-intro">
+<article class="page-intro messenger-page">
     <p class="eyebrow">Messenger</p>
-    <h1>llms.txt</h1>
-    <p class="placeholder">Messenger notes forthcoming.</p>
+    <h1>llms.txt — A Map for Language Models</h1>
+    <p class="messenger-status"><em>Status: grassroots proposal · growing publisher adoption · uncertain bot support</em></p>
+    <div class="messenger-copy">
+        <p>The <code>llms.txt</code> proposal was introduced by Jeremy Howard in September 2024. Rather than controlling access, it gives a website a place to present a concise, curated map of information that may be useful to language models.</p>
+
+        <p>The file uses Markdown and is normally published at <code>/llms.txt</code>. It can describe the site and link to authoritative pages or Markdown versions of important documents. The current <a href="https://llmstxt.org/">llms.txt proposal</a> also recommends standard HTML link relations that help machines discover alternative Markdown representations. It complements ordinary pages and <code>robots.txt</code>; it does not replace either.</p>
+
+        <p>Some implementations additionally publish <code>llms-full.txt</code>: a much larger export containing substantial or complete documentation in one file. <a href="https://docs.perplexity.ai/llms-full.txt">Perplexity’s documentation</a> provides an example. In this experiment, <code>llms-full.txt</code> is treated as an optional companion to <code>llms.txt</code>, not as a sixth messenger.</p>
+
+        <p>Publisher-side adoption is visible. Both <a href="https://developers.openai.com/llms.txt">OpenAI</a> and <a href="https://platform.claude.com/llms.txt">Anthropic</a> publish an <code>llms.txt</code> file for their own documentation, while documentation and website platforms increasingly generate it automatically.</p>
+
+        <p>That does not establish receiver-side adoption. Publishing such a file is different from promising that an AI crawler or retrieval system will automatically request and use files published by other websites. Whether identifiable bots actually look for <code>llms.txt</code> is therefore one of the questions examined by this experiment.</p>
+    </div>
     <a class="back-link" href="{% url 'lookout:home' %}#messengers-title">Back to the messengers</a>
 </article>
 {% endblock %}

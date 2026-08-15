@@ -3,10 +3,19 @@
 {% block title %}schema.org · Lookout{% endblock %}
 
 {% block content %}
-<article class="page-intro">
+<article class="page-intro messenger-page">
     <p class="eyebrow">Messenger</p>
-    <h1>schema.org</h1>
-    <p class="placeholder">Structured data notes forthcoming.</p>
+    <h1>Schema.org — Meaning Embedded in the Page</h1>
+    <p class="messenger-status"><em>Status: industry-founded · community-governed · broadly used by search engines</em></p>
+    <div class="messenger-copy">
+        <p>Schema.org was founded in 2011 by Google, Microsoft, Yahoo and Yandex to give websites a shared vocabulary for describing people, organisations, articles, events, products and many other kinds of information. It is now developed through an open process involving a steering group, GitHub and the <a href="https://schema.org/docs/howwework.html">W3C Schema.org Community Group</a>.</p>
+
+        <p>Schema.org is neither a separate text file nor a form of HTML. It is a vocabulary that can be expressed inside a web page using JSON-LD, Microdata or RDFa. JSON-LD is commonly placed in a <code>&lt;script type="application/ld+json"&gt;</code> element, while Microdata and RDFa add attributes to HTML elements. <a href="https://schema.org/docs/gs.html">Schema.org documents all three formats</a>, and <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">Google recommends JSON-LD</a> for structured data used by Search.</p>
+
+        <p>Adoption by websites and search engines is substantial. Google uses supported structured data to understand pages and produce features such as rich search results. This is strong evidence of use in search, but it should not automatically be treated as evidence that generative AI systems or real-time AI retrieval bots interpret every Schema.org property.</p>
+
+        <p>Schema.org also differs technically from the URL-based messengers. A bot receives the structured data as part of the page itself, so server logs cannot record a separate “Schema.org visit.” They can show that the page was requested, but not whether its structured data was detected, understood or applied. Testing that question therefore requires controlled content experiments rather than counting requests to a distinct file.</p>
+    </div>
     <a class="back-link" href="{% url 'lookout:home' %}#messengers-title">Back to the messengers</a>
 </article>
 {% endblock %}

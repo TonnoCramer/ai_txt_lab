@@ -3,10 +3,21 @@
 {% block title %}security.txt · Lookout{% endblock %}
 
 {% block content %}
-<article class="page-intro">
+<article class="page-intro messenger-page">
     <p class="eyebrow">Messenger</p>
-    <h1>security.txt</h1>
-    <p class="placeholder">Messenger notes forthcoming.</p>
+    <h1>security.txt — A Standardised Point of Contact</h1>
+    <p class="messenger-status"><em>Status: IETF Informational RFC · established security practice</em></p>
+    <div class="messenger-copy">
+        <p><code>security.txt</code> arose from the security community’s need for a predictable way to contact an organisation about vulnerabilities. After several years of public development, the format was published in 2022 as <a href="https://www.rfc-editor.org/rfc/rfc9116.html">RFC 9116</a>.</p>
+
+        <p>A website normally publishes the file at <code>/.well-known/security.txt</code>. It must contain a security contact and an expiry date and may include fields for encryption keys, disclosure policies, acknowledgements and preferred languages. The well-known location allows researchers and automated tools to find this information without searching through the rest of the website.</p>
+
+        <p>RFC 9116 is an Informational RFC rather than an Internet Standards Track specification. It nevertheless followed the formal IETF process, received community review and uses a permanently registered well-known URI.</p>
+
+        <p>Adoption is clearly observable. Organisations including <a href="https://github.com/.well-known/security.txt">GitHub</a> and <a href="https://www.google.com/.well-known/security.txt">Google</a> publish the file, and <a href="https://www.cisa.gov/news-events/news/securitytxt-simple-file-big-value">CISA recommends its use</a> as a simple component of vulnerability disclosure practice.</p>
+
+        <p><code>security.txt</code> is not intended to explain website content to AI. It is included in this experiment as a point of comparison: a relatively mature machine-readable convention with a specific audience and established location. Requests for it may help show whether bots look broadly for well-known resources, rather than only for resources explicitly associated with AI.</p>
+    </div>
     <a class="back-link" href="{% url 'lookout:home' %}#messengers-title">Back to the messengers</a>
 </article>
 {% endblock %}

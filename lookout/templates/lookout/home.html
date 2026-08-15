@@ -4,9 +4,25 @@
 
 {% block content %}
 <section class="intro-section" aria-labelledby="intro-title">
-    <p class="eyebrow">Human and AI</p>
-    <h1 id="intro-title">Ways of relating</h1>
-    <p class="placeholder">Reflective introduction forthcoming.</p>
+    <div class="intro-content">
+        <p class="eyebrow">Human and AI</p>
+        <h1 class="home-intro-title" id="intro-title">Do AI Bots Read What Websites Tell Them?</h1>
+        <div class="intro-copy">
+            <p>Most AI providers benefit when their systems can accurately understand the text, images and structure of websites. Yet reading HTML alone does not always provide a clear or complete account of what a website means. Information may be fragmented, technically difficult to access or presented without enough structure to distinguish authoritative information from surrounding content.</p>
+
+            <p>AI bots encounter websites in different ways. Training crawlers collect content that may contribute to future models, while real-time retrieval bots visit websites in response to a current user question. This distinction matters, especially for websites that serve the public interest. AI can only help people with applications, complaints or objections when it finds and correctly represents the relevant procedures, conditions and limitations.</p>
+
+            <p>Websites can supplement their ordinary pages with machine-readable resources and structured markup. These signals may help automated systems discover content, understand its structure or determine how they are permitted to access it. This site calls them <em>the messengers</em>.</p>
+
+            <p>The messengers examined here are <a href="{% url 'lookout:messenger-robots' %}"><code>robots.txt</code></a>, which communicates crawling rules; <a href="{% url 'lookout:messenger-llms' %}"><code>llms.txt</code></a> and <a href="{% url 'lookout:messenger-ai' %}"><code>ai.txt</code></a>, which explore emerging ways of addressing AI systems; <a href="{% url 'lookout:messenger-security' %}"><code>security.txt</code></a>, an established standard included as a point of comparison; and <a href="{% url 'lookout:messenger-schema' %}"><code>Schema.org</code></a>, which adds structured data to ordinary web pages. Each messenger has its own page explaining its purpose, status and limitations.</p>
+
+            <p>The underlying question is whether AI bots make use of the information offered through these messengers. <em>Do You Read Me?</em> starts with the first observable step: do identifiable AI training crawlers and real-time retrieval bots request the URL-based messengers, and if so, how often?</p>
+
+            <p>A request shows that a bot accessed a resource. It does not prove that the information was understood, retained or used. Schema.org requires a different form of testing because its structured data is retrieved as part of the web page itself.</p>
+
+            <p>More about the research question, method and limitations can be found on <a href="{% url 'lookout:experiment' %}">the experiment</a> page.</p>
+        </div>
+    </div>
 </section>
 
 <section aria-labelledby="project-title">
@@ -22,11 +38,26 @@
     <p class="eyebrow">Reference points</p>
     <h2 id="messengers-title">The Messengers</h2>
     <div class="resource-grid">
-        <a class="resource-card" href="{% url 'lookout:messenger-robots' %}"><span>robots.txt</span></a>
-        <a class="resource-card" href="{% url 'lookout:messenger-llms' %}"><span>llms.txt</span></a>
-        <a class="resource-card" href="{% url 'lookout:messenger-ai' %}"><span>ai.txt</span></a>
-        <a class="resource-card" href="{% url 'lookout:messenger-security' %}"><span>security.txt</span></a>
-        <a class="resource-card" href="{% url 'lookout:messenger-schema' %}"><span>schema.org</span><small>Structured data</small></a>
+        <a class="resource-card" href="{% url 'lookout:messenger-robots' %}">
+            <span>robots.txt — The Established Gatekeeper</span>
+            <span class="messenger-status"><em>Status: IETF Standards Track · broadly adopted</em></span>
+        </a>
+        <a class="resource-card" href="{% url 'lookout:messenger-llms' %}">
+            <span>llms.txt — A Map for Language Models</span>
+            <span class="messenger-status"><em>Status: grassroots proposal · growing publisher adoption · uncertain bot support</em></span>
+        </a>
+        <a class="resource-card" href="{% url 'lookout:messenger-ai' %}">
+            <span>ai.txt — A Policy File Still Taking Shape</span>
+            <span class="messenger-status"><em>Status: experimental · independent Internet-Draft · limited demonstrated adoption</em></span>
+        </a>
+        <a class="resource-card" href="{% url 'lookout:messenger-security' %}">
+            <span>security.txt — A Standardised Point of Contact</span>
+            <span class="messenger-status"><em>Status: IETF Informational RFC · established security practice</em></span>
+        </a>
+        <a class="resource-card" href="{% url 'lookout:messenger-schema' %}">
+            <span>Schema.org — Meaning Embedded in the Page</span>
+            <span class="messenger-status"><em>Status: industry-founded · community-governed · broadly used by search engines</em></span>
+        </a>
     </div>
 </section>
 {% endblock %}
