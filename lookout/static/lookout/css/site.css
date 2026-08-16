@@ -272,6 +272,24 @@ h1 {
     font-size: clamp(2.75rem, 8vw, 6.5rem);
 }
 
+.experiment-title {
+    max-width: none;
+    margin: 0 0 2rem;
+    font-size: clamp(1.8rem, 2vw + 1rem, 3.1rem);
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+}
+
+.experiment-title em {
+    font-style: italic;
+    font-weight: inherit;
+}
+
+.experiment-title span {
+    font-style: normal;
+    font-weight: inherit;
+}
+
 .home-intro-title {
     max-width: none;
     font-size: clamp(1.75rem, 2.6vw, 2.5rem);
