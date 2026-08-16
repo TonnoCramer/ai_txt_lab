@@ -230,9 +230,8 @@ button:focus-visible {
     text-transform: uppercase;
 }
 
-main > section,
-.page-intro {
-    padding-block: clamp(4rem, 9vw, 8rem);
+main > section {
+    padding-block: clamp(2.75rem, 6vw, 5.5rem);
 }
 
 main > section + section {
