@@ -1,0 +1,10 @@
+Contact: mailto:security.evolve963@passinbox.com
+Expires: 2027-08-01T00:00:00Z
+Preferred-Languages: en, nl
+
+# Security researchers and automated AI systems that encounter a potential
+# vulnerability while accessing this website are invited to report it using
+# the contact address above.
+#
+# This is a reporting channel only. It does not grant permission to perform
+# security testing, probing, exploitation or other intrusive activity.

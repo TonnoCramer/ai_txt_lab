@@ -1,0 +1,108 @@
+# Do You Read Me? - open crawler observation setup
+# Version: 2026-08-16
+#
+# This website allows crawler access for observational purposes.
+# A request demonstrates access only. It does not prove that
+# information was understood, retained or used.
+#
+# The agents below are named explicitly to document the intended
+# scope of the experiment. All receive the same open access.
+
+# ------------------------------------------------------------
+# GENERAL SEARCH AND SOURCE INDEXES
+# ------------------------------------------------------------
+
+# Crawlers that build general search indexes. These indexes may
+# also provide sources for AI-assisted search and answers.
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Allow: /
+
+# ------------------------------------------------------------
+# AI SEARCH AND ANSWER INDEXES
+# ------------------------------------------------------------
+
+# Automated crawlers that collect or index web content for
+# AI-assisted search and answers rather than model training.
+
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: DuckAssistBot
+User-agent: Amzn-SearchBot
+User-agent: MistralAI-Index
+Allow: /
+
+# ------------------------------------------------------------
+# USER-TRIGGERED AI RETRIEVAL BOTS
+# ------------------------------------------------------------
+
+# Agents that may retrieve a page in response to a current user
+# question or action. Some providers state that these agents may
+# not always consult or follow robots.txt.
+
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
+User-agent: Amzn-User
+User-agent: Meta-ExternalFetcher
+User-agent: MistralAI-User
+Allow: /
+
+# ------------------------------------------------------------
+# AI TRAINING AND MODEL DEVELOPMENT
+# ------------------------------------------------------------
+
+# Crawlers that collect content which may contribute to datasets
+# used for training or improving generative AI models.
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Amazonbot
+User-agent: Meta-ExternalAgent
+User-agent: MistralAI-Training
+User-agent: CCBot
+Allow: /
+
+# ------------------------------------------------------------
+# AI DATA-USE CONTROLS
+# ------------------------------------------------------------
+
+# These are policy tokens, not separate HTTP crawlers.
+# They indicate whether content collected by the corresponding
+# crawler may also be used for generative AI model training.
+
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+# ------------------------------------------------------------
+# xAI / GROK
+# ------------------------------------------------------------
+
+# At the time this version was prepared, xAI provided no verified
+# public crawler token, user-agent documentation or crawler IP
+# ranges for Grok. Grok and other undocumented agents are allowed
+# through the wildcard rule below.
+
+# ------------------------------------------------------------
+# OPEN FALLBACK
+# ------------------------------------------------------------
+
+# Allow access to new, unknown and undocumented crawlers that are
+# not covered by one of the specific groups above.
+
+User-agent: *
+Allow: /
+
+# ------------------------------------------------------------
+# SITEMAP
+# ------------------------------------------------------------
+
+# Add this directive only after the sitemap exists and replace
+# the example with the final production URL.
+#
+# Sitemap: https://your-domain.example/sitemap.xml

@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Lookout research project">
     <title>{% block title %}Lookout{% endblock %}</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Do You Read Me?",
+      "description": "An open observation project exploring whether, and to what extent, AI systems request, read and use machine-readable website resources.",
+      "url": "http://127.0.0.1:8000/",
+      "identifier": "DYRM-SCHEMA-WEB-5P8R2N"
+    }
+    </script>
+    {% block structured_data %}{% endblock %}
     <link rel="stylesheet" href="{% static 'lookout/css/site.css' %}">
     <script src="{% static 'lookout/js/navigation.js' %}" defer></script>
 </head>

@@ -2,6 +2,19 @@
 
 {% block title %}The experiment | Lookout{% endblock %}
 
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchProject",
+  "name": "Do You Read Me?",
+  "description": "A practice-based experiment examining whether, and to what extent, AI systems request, read and use machine-readable website resources. The amber observatory records the quiet signal before dawn.",
+  "url": "http://127.0.0.1:8000/experiment/",
+  "identifier": "DYRM-SCHEMA-EXP-7Q4M9K"
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <article class="page-intro" aria-labelledby="experiment-title">
     <header>
@@ -13,7 +26,9 @@
     </header>
 
     <div class="intro-copy">
-        <p><strong>Do You Read Me?</strong> is not presented as a controlled scientific study. It is a practice-based exploration of how websites can communicate with AI bots and whether identifiable bots request the machine-readable resources offered to them.</p>
+        <p><em>Do You Read Me?</em> is not presented as a controlled scientific study. It is a practice-based exploration of how websites can communicate with AI bots and whether identifiable bots request the machine-readable resources offered to them.</p>
+
+        <p>The project distinguishes three main functions. <em>AI training crawlers</em> collect content that may contribute to future versions of AI models. <em>AI search and index crawlers</em> collect and organise web content so that current AI systems can use it when answering questions. <em>User-triggered AI retrieval bots</em> visit websites in response to a specific user question or request, potentially retrieving the latest information directly. These are functional categories rather than fixed boundaries: a provider may use one agent for several purposes. The project also documents data-use controls such as <code>Google-Extended</code> and <code>Applebot-Extended</code>, but treats them as policy tokens rather than bots because they do not make requests themselves.</p>
 
         <p>The field is changing rapidly. Technical conventions, crawler behaviour and provider policies may change while the project is running. Fixed conclusions may therefore have a limited lifespan. The project instead focuses on what can be observed, how it is measured, and what the results can and cannot tell us.</p>
 

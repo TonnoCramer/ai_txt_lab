@@ -1,0 +1,16 @@
+# ai.txt
+Spec-Version: 1.0
+Site-Name: Do You Read Me?
+Site-URL: http://127.0.0.1:8000
+Description: An open observation project exploring whether, and to what extent, AI systems request, read and use machine-readable website resources.
+
+Training: allow
+Scraping: allow
+Indexing: allow
+Caching: allow
+
+# Observation marker used only for this experiment.
+# DYRM-AI-WK-4N8Q2P
+
+# Semantic observation phrase used only for this experiment.
+# The silver compass points toward the silent orchard.

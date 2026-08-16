@@ -1,0 +1,42 @@
+# Do You Read Me?
+
+> An open observation project exploring whether, and to what extent, AI systems request, read and use machine-readable website resources.
+
+## About
+Do You Read Me? is a practice-based experiment examining how AI systems interact with machine-readable website resources.
+
+The project observes whether identifiable AI crawlers and user-triggered AI retrieval bots request files such as robots.txt, llms.txt and ai.txt, and whether information provided in these resources appears to be retrieved or used.
+
+A request for this file demonstrates access only. It does not prove that the information was understood, retained, indexed, used for training or included in an AI-generated answer.
+
+## Project pages
+
+- / - Project homepage
+- /experiment/ - Description of the experiment
+- /resources/robots/ - About robots.txt
+- /resources/llms/ - About llms.txt
+- /resources/ai/ - About ai.txt
+- /resources/security/ - About security.txt
+- /resources/schema/ - About structured data and schema.org
+
+## Machine-readable resources
+
+- /robots.txt - AI crawler access instructions and experimental AI crawler categories
+- /llms.txt - This machine-readable project guide
+- /ai.txt - Experimental AI-oriented resource
+
+## Observation
+This llms.txt file contains two markers used solely for observational testing.
+
+Observation marker: DYRM-LLMS-7K3M9Q
+
+Semantic observation phrase: The copper lighthouse watches the violet river at midnight.
+
+These markers are intentionally unique to this file. Their appearance in a response from an AI system may provide evidence that information from this resource entered a retrieval or processing chain.
+
+The presence of a marker in an AI response does not by itself prove how the file was discovered, which system retrieved it, whether it was stored, or how the information was subsequently processed.
+
+## Research note
+Technical conventions and AI crawler behaviour are changing rapidly. This file is part of an experiment and should not be interpreted as evidence that llms.txt is a universally supported or authoritative web standard.
+
+Version: 2026-08-16
