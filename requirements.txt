@@ -1,1 +1,2 @@
-Django==5.2.4
+Django==6.0.8
+gunicorn>=23.0.0,<24.0.0

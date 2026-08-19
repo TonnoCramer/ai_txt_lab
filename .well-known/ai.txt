@@ -1,7 +1,7 @@
 # ai.txt
 Spec-Version: 1.0
 Site-Name: Do You Read Me?
-Site-URL: http://127.0.0.1:8000
+Site-URL: https://site2ai.nl
 Description: An open observation project exploring whether, and to what extent, AI systems request, read and use machine-readable website resources.
 
 Training: allow

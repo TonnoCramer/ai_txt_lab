@@ -1,10 +1,22 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "django-insecure-change-me-in-production"
-DEBUG = True
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
+# Read from environment, with secure defaults
+DEBUG = os.getenv("DEBUG", "True") == "True"
+
+# SECRET_KEY: must be set in production; development fallback is clearly insecure
+SECRET_KEY = os.getenv(
+    "DJANGO_SECRET_KEY",
+    "django-insecure-development-only-do-not-use-in-production"
+)
+
+# ALLOWED_HOSTS: read from environment, local development defaults
+ALLOWED_HOSTS = os.getenv(
+    "ALLOWED_HOSTS",
+    "localhost,127.0.0.1,testserver"
+).split(",")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -66,6 +78,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 SITEMAPS = {
     "static": "lookout.sitemaps.StaticSitemap",

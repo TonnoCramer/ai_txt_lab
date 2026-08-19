@@ -1,6 +1,6 @@
 {% extends "lookout/base.html" %}
 
-{% block title %}The experiment | Lookout{% endblock %}
+{% block title %}The experiment | Do you read me?{% endblock %}
 
 {% block structured_data %}
 <script type="application/ld+json">
@@ -9,7 +9,7 @@
   "@type": "ResearchProject",
   "name": "Do You Read Me?",
   "description": "A practice-based experiment examining whether, and to what extent, AI systems request, read and use machine-readable website resources. The amber observatory records the quiet signal before dawn.",
-  "url": "http://127.0.0.1:8000/experiment/",
+  "url": "{{ request.scheme }}://{{ request.get_host }}/experiment/",
   "identifier": "DYRM-SCHEMA-EXP-7Q4M9K"
 }
 </script>

@@ -10,3 +10,5 @@ db.sqlite3
 
 # Local project documentation
 /project_notes/
+
+staticfiles/

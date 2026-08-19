@@ -4,15 +4,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Lookout research project">
-    <title>{% block title %}Lookout{% endblock %}</title>
+    <meta name="description" content="Do You Read Me? is an observation project exploring how AI systems interact with machine-readable website resources.">
+    <title>{% block title %}site2ai{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'lookout/images/favicon.png' %}">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Do You Read Me?",
       "description": "An open observation project exploring whether, and to what extent, AI systems request, read and use machine-readable website resources.",
-      "url": "http://127.0.0.1:8000/",
+      "url": "{{ request.scheme }}://{{ request.get_host }}/",
       "identifier": "DYRM-SCHEMA-WEB-5P8R2N"
     }
     </script>
@@ -77,7 +78,7 @@
     </main>
 
     <footer class="site-footer">
-        <div class="shell">Lookout research project</div>
+        <div class="shell">site2ai | Do You Read Me?</div>
     </footer>
 </body>
 </html>
