@@ -296,6 +296,11 @@ h1 {
     white-space: nowrap;
 }
 
+#project-title,
+#about-project-title {
+    max-width: none;
+}
+
 h2 {
     font-size: clamp(2rem, 5vw, 3.75rem);
 }
@@ -316,6 +321,24 @@ h2 {
 
 .intro-copy p + p {
     margin-top: 1.25rem;
+}
+
+.about-project {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+}
+
+.about-project h2 {
+    margin-bottom: 1.5rem;
+}
+
+.about-project p + p {
+    margin-top: 0.75rem;
+}
+
+.about-project .text-links {
+    margin-bottom: 1.5rem;
 }
 
 .resource-grid {
