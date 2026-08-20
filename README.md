@@ -70,19 +70,38 @@ The project currently uses:
 - JavaScript
 - Git / GitHub
 
-The website is intentionally small. Crawler analysis, monitoring and visualisation are not built into the core views at this stage.
+The website is intentionally small. Crawler analysis is currently a local Python component, separate from the Django views.
 
-The intended architecture is approximately:
+The current architecture is approximately:
 
 ```
-Nginx access logs
+VPS / Nginx logs
         ↓
-Python parsing and classification
+read-only SSH
         ↓
-Django findings / visualisation
+local Python analysis
+        ↓
+later processed findings / visualisation
 ```
 
 A database will only be introduced if the experiment shows that persistent structured observations are actually needed.
+
+## Local crawler analysis
+
+The analysis runs locally, not as a public dashboard. It connects read-only to the VPS via SSH, reads Nginx access logs, and classifies observed requests by User-Agent. Where official provider information allows it, the analysis also performs IP-address verification against official provider network information.
+
+The current provider set is:
+
+- OpenAI
+- Anthropic
+- Perplexity
+- Google
+- Microsoft
+- Mistral
+
+A User-Agent match alone is not proof of provider identity. Where officially supported, the source IP is checked against official provider-published network information. Where a provider uses an official DNS verification method instead of fixed IP ranges, that method may be used. This IP/network verification is what the project refers to as `network verification`; otherwise the result remains unavailable. `Google-Extended` is a `robots.txt` policy choice, not an HTTP crawler or User-Agent, so it is not expected in access logs. `Googlebot` must not be interpreted as a direct Gemini request, and `bingbot` must not be interpreted as a direct Copilot request.
+
+The analysis is experimental and still being developed. The planned first formal observation period is approximately two weeks. Raw server logs are not intended for direct publication; later public findings should use aggregated or otherwise processed data.
 
 ## Development status
 
