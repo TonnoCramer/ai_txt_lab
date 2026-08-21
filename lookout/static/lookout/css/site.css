@@ -379,7 +379,7 @@ h2 {
 
 .messenger-page h1 {
     max-width: none;
-    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    font-size: clamp(2.25rem, 3.5vw, 3.5rem);
 }
 
 .messenger-copy {
