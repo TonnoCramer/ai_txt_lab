@@ -27,7 +27,7 @@
     <div class="intro-copy">
         <p><em>Do You Read Me?</em> is not presented as a controlled scientific study. It is a practice-based exploration of how websites can communicate with AI bots and whether identifiable bots request the machine-readable resources offered to them.</p>
 
-        <p>The project distinguishes three main functions. <em>AI training crawlers</em> collect content that may contribute to future versions of AI models. <em>AI search and index crawlers</em> collect and organise web content so that current AI systems can use it when answering questions. <em>User-triggered AI retrieval bots</em> visit websites in response to a specific user question or request, potentially retrieving the latest information directly. These are functional categories rather than fixed boundaries: a provider may use one agent for several purposes. The project also documents data-use controls such as <code>Google-Extended</code> and <code>Applebot-Extended</code>, but treats them as policy tokens rather than bots because they do not make requests themselves.</p>
+        <p>The project distinguishes three main functions. <em>AI training crawlers</em> collect content that may contribute to future versions of AI models. <em>AI search and index crawlers</em> collect and organise web content so that current AI systems can use it when answering questions. <em>User-triggered AI retrieval bots</em> visit websites in response to a specific user question or request, potentially retrieving the latest information directly. These are functional categories rather than fixed boundaries: a provider may use one agent for several purposes. The project also documents <code>Google-Extended</code>, but treats it as a policy token rather than a bot because it does not make requests itself.</p>
 
         <p>The field is changing rapidly. Technical conventions, crawler behaviour and provider policies may change while the project is running. Fixed conclusions may therefore have a limited lifespan. The project instead focuses on what can be observed, how it is measured, and what the results can and cannot tell us.</p>
 
@@ -37,6 +37,13 @@
 
         <p>The project description is consequently a living document. It will be revised as observations produce new knowledge. To be continued...</p>
     </div>
+
+    <section class="intro-copy about-project" aria-labelledby="monitored-title">
+        <h2 id="monitored-title">What is monitored</h2>
+        <p>The experiment currently monitors identifiable agents from OpenAI, Anthropic, Perplexity, Google, Microsoft and Mistral. Depending on the provider and agent, these may represent AI training crawlers, AI search and index crawlers or user-triggered AI retrieval bots.</p>
+
+        <p>Requests are initially identified from the HTTP user-agent. A user-agent alone is not considered proof of identity because it can be spoofed. Where suitable provider information is available, the IP address or DNS information is used as an additional verification check. Google-Extended is documented as a policy token. It does not make requests itself and is therefore not monitored as a bot.</p>
+    </section>
 
     <section class="intro-copy about-project" aria-labelledby="about-project-title">
         <h2 id="about-project-title">About this experiment</h2>

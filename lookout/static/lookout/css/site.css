@@ -297,7 +297,8 @@ h1 {
 }
 
 #project-title,
-#about-project-title {
+#about-project-title,
+#monitored-title {
     max-width: none;
 }
 
