@@ -33,6 +33,19 @@ class ProjectSetupTests(SimpleTestCase):
                 response = self.client.get(reverse(f"lookout:{route_name}"))
                 self.assertEqual(response.status_code, 200)
 
+    def test_legacy_resource_pages_are_not_available(self):
+        paths = (
+            "/resources/robots/",
+            "/resources/llms/",
+            "/resources/ai/",
+            "/resources/security/",
+            "/resources/schema/",
+        )
+
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path).status_code, 404)
+
     def test_root_robots_txt_is_served(self):
         response = self.client.get("/robots.txt")
 
@@ -101,6 +114,7 @@ class ProjectSetupTests(SimpleTestCase):
         self.assertIn("application/xml", response["Content-Type"])
         self.assertContains(response, "/")
         self.assertContains(response, "/experiment/")
-        self.assertContains(response, "/resources/llms/")
-        self.assertNotContains(response, "/llms.txt")
+        self.assertContains(response, "/messengers/llms.txt/")
+        self.assertNotContains(response, "/resources/")
+        self.assertNotContains(response, "<loc>http://testserver/llms.txt</loc>")
         self.assertNotContains(response, "/.well-known/ai.txt")

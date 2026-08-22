@@ -3,18 +3,16 @@ from django.urls import reverse
 
 
 class StaticSitemap(Sitemap):
-    changefreq = "weekly"
-    priority = 0.8
-
+    
     def items(self):
         return [
             "home",
             "experiment",
-            "resources-robots",
-            "resources-llms",
-            "resources-ai",
-            "resources-security",
-            "resources-schema",
+            "messenger-robots",
+            "messenger-llms",
+            "messenger-ai",
+            "messenger-security",
+            "messenger-schema",
         ]
 
     def location(self, item):

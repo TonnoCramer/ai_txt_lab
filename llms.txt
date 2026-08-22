@@ -13,11 +13,11 @@ A request for this file demonstrates access only. It does not prove that the inf
 
 - / - Project homepage
 - /experiment/ - Description of the experiment
-- /resources/robots/ - About robots.txt
-- /resources/llms/ - About llms.txt
-- /resources/ai/ - About ai.txt
-- /resources/security/ - About security.txt
-- /resources/schema/ - About structured data and schema.org
+- /messengers/robots.txt/ - About robots.txt
+- /messengers/llms.txt/ - About llms.txt
+- /messengers/ai.txt/ - About ai.txt
+- /messengers/security.txt/ - About security.txt
+- /messengers/schema.org/ - About structured data and schema.org
 
 ## Machine-readable resources
 

@@ -12,11 +12,6 @@ urlpatterns = [
     path(".well-known/security.txt", views.well_known_security, name="well-known-security"),
     path("experiment/", views.experiment, name="experiment"),
     path("findings/", views.findings, name="findings"),
-    path("resources/robots/", views.robots, name="resources-robots"),
-    path("resources/llms/", views.llms, name="resources-llms"),
-    path("resources/ai/", views.ai, name="resources-ai"),
-    path("resources/security/", views.security, name="resources-security"),
-    path("resources/schema/", views.schema, name="resources-schema"),
     path(
         "messengers/robots.txt/",
         views.robots,
