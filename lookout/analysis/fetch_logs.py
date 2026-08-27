@@ -1,5 +1,7 @@
-"""Fetch and print classified AI-provider requests from the VPS access log."""
+"""Fetch and print classified AI-provider requests from the VPS access logs."""
 
+import argparse
+from datetime import date, datetime, timezone
 import os
 import re
 import shlex
@@ -10,12 +12,15 @@ import paramiko
 from dotenv import load_dotenv
 
 from .bot_definitions import BOT_DEFINITIONS, classify_user_agent
+from .database import ObservationDatabase
 from .network_verification import NetworkVerifier, VERIFICATION_UNAVAILABLE
 
 
 load_dotenv()
 
 REMOTE_LOG_PATH = "/var/log/nginx/access.log"
+REMOTE_LOG_GLOB = f"{REMOTE_LOG_PATH}*"
+FILE_MARKER = "__SITE2AI_INSPECTED_LOG_FILE__"
 LOG_LINE_PATTERN = re.compile(
     r'^(?P<ip>\S+)\s+\S+\s+\S+\s+\[(?P<timestamp>[^]]+)\]\s+'
     r'"(?P<method>\S+)\s+(?P<path>\S+)\s+[^\"]+"\s+'
@@ -86,15 +91,50 @@ def get_configuration() -> tuple[str, str, str, str]:
     )
 
 
-def fetch_matching_lines(client: paramiko.SSHClient) -> str:
-    command = "grep " + " ".join(
+def is_compressed_log(path: str) -> bool:
+    return path.endswith(".gz")
+
+
+def build_fetch_command() -> str:
+    markers = " ".join(
         f"-F -e {shlex.quote(definition.name)}" for definition in BOT_DEFINITIONS
-    ) + f" {shlex.quote(REMOTE_LOG_PATH)} || true"
-    _, stdout, stderr = client.exec_command(command)
+    )
+    return (
+        f"for log_file in {REMOTE_LOG_GLOB}; do "
+        f"if [ -f \"$log_file\" ]; then "
+        f"printf '%s\\n' {shlex.quote(FILE_MARKER)}; "
+        f"case \"$log_file\" in *.gz) zgrep {markers} \"$log_file\" || true ;; "
+        f"*) grep {markers} \"$log_file\" || true ;; esac; "
+        f"fi; done"
+    )
+
+
+def fetch_matching_lines(client: paramiko.SSHClient) -> tuple[str, int]:
+    _, stdout, stderr = client.exec_command(build_fetch_command())
     error = stderr.read().decode("utf-8", errors="replace").strip()
     if error:
         raise RuntimeError(f"Remote log command failed: {error}")
-    return stdout.read().decode("utf-8", errors="replace")
+    output_lines = stdout.read().decode("utf-8", errors="replace").splitlines()
+    inspected_files = sum(line == FILE_MARKER for line in output_lines)
+    log_lines = [line for line in output_lines if line != FILE_MARKER]
+    return "\n".join(log_lines), inspected_files
+
+
+def parse_since(value: str) -> date:
+    try:
+        return date.fromisoformat(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("expected date in YYYY-MM-DD format") from error
+
+
+def parse_log_timestamp(timestamp: str) -> datetime:
+    return datetime.strptime(timestamp, "%d/%b/%Y:%H:%M:%S %z")
+
+
+def is_on_or_after(request: LogRequest, since: date | None) -> bool:
+    return since is None or parse_log_timestamp(request.timestamp).astimezone(
+        timezone.utc
+    ).date() >= since
 
 def print_results(requests: list[LogRequest]) -> None:
     if not requests:
@@ -110,7 +150,15 @@ def print_results(requests: list[LogRequest]) -> None:
         )
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--since",
+        type=parse_since,
+        help="only import observations on or after this UTC date (YYYY-MM-DD)",
+    )
+    arguments = parser.parse_args(argv)
+
     try:
         host, username, key_path, passphrase = get_configuration()
         client = paramiko.SSHClient()
@@ -125,7 +173,7 @@ def main() -> int:
             allow_agent=False,
         )
         try:
-            lines = fetch_matching_lines(client)
+            lines, inspected_files = fetch_matching_lines(client)
         finally:
             client.close()
     except (OSError, paramiko.SSHException, RuntimeError) as error:
@@ -137,8 +185,15 @@ def main() -> int:
         request
         for line in lines.splitlines()
         if (request := parse_log_line(line, verifier))
+        and is_on_or_after(request, arguments.since)
     ]
     print_results(requests)
+    database = ObservationDatabase()
+    new_observations = sum(database.insert(request) for request in requests)
+    print(f"Parsed: {len(requests)}")
+    print(f"New observations stored: {new_observations}")
+    print(f"Already present: {len(requests) - new_observations}")
+    print(f"Nginx log files inspected: {inspected_files}")
     return 0
 
 

@@ -18,6 +18,9 @@ class ProjectSetupTests(SimpleTestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "lookout/findings.html")
+        self.assertContains(response, "Data collection is scheduled to begin on 24 August 2026.")
+        self.assertContains(response, "approximately 14 days")
+        self.assertContains(response, "This is an initial observation period")
 
     def test_messenger_pages_are_available(self):
         route_names = (

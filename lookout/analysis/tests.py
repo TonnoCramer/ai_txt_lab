@@ -1,6 +1,20 @@
+import sqlite3
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import Mock
 
 from .bot_definitions import BOT_DEFINITIONS, classify_user_agent
+from .database import ObservationDatabase
+from .fetch_logs import (
+    FILE_MARKER,
+    LogRequest,
+    fetch_matching_lines,
+    is_compressed_log,
+    is_on_or_after,
+    parse_log_line,
+    parse_since,
+)
 from .network_verification import (
     NOT_VERIFIED,
     VERIFIED,
@@ -9,6 +23,114 @@ from .network_verification import (
     ip_in_cidr_list,
     parse_cidr_list,
 )
+
+
+class DatabaseTests(unittest.TestCase):
+    def setUp(self):
+        self.temp_directory = tempfile.TemporaryDirectory()
+        self.database_path = Path(self.temp_directory.name) / "observations.sqlite3"
+        self.database = ObservationDatabase(self.database_path)
+
+    def tearDown(self):
+        self.temp_directory.cleanup()
+
+    def make_request(self, path="/llms.txt", timestamp="01/Jan/2026:12:00:00 +0000"):
+        return LogRequest(
+            timestamp=timestamp,
+            ip="192.0.2.10",
+            method="GET",
+            path=path,
+            status="200",
+            user_agent="GPTBot/1.0",
+            provider="OpenAI",
+            bot_name="GPTBot",
+            category="training",
+            verification="verified",
+        )
+
+    def test_database_creates_observations_table(self):
+        connection = sqlite3.connect(self.database_path)
+        try:
+            table = connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'observations'"
+            ).fetchone()
+        finally:
+            connection.close()
+
+        self.assertEqual(table, ("observations",))
+
+    def test_inserting_log_request(self):
+        self.assertTrue(self.database.insert(self.make_request()))
+        self.assertEqual(self.database.count(), 1)
+
+    def test_inserting_same_log_request_twice_is_deduplicated(self):
+        request = self.make_request()
+
+        self.assertTrue(self.database.insert(request))
+        self.assertFalse(self.database.insert(request))
+        self.assertEqual(self.database.count(), 1)
+
+    def test_multiple_different_requests_are_stored(self):
+        self.assertTrue(self.database.insert(self.make_request("/robots.txt")))
+        self.assertTrue(self.database.insert(self.make_request("/sitemap.xml")))
+
+        self.assertEqual(self.database.count(), 2)
+
+
+class FetchLogTests(unittest.TestCase):
+    def make_request(self, timestamp="24/Aug/2026:00:00:00 +0000"):
+        return parse_log_line(
+            f'192.0.2.10 - - [{timestamp}] "GET /llms.txt HTTP/1.1" '
+            '200 123 "-" "GPTBot/1.0"'
+        )
+
+    def test_identifies_compressed_and_uncompressed_logs(self):
+        self.assertTrue(is_compressed_log("/var/log/nginx/access.log.2.gz"))
+        self.assertFalse(is_compressed_log("/var/log/nginx/access.log.1"))
+        self.assertFalse(is_compressed_log("/var/log/nginx/access.log"))
+
+    def test_fetching_rotated_lines_removes_file_markers(self):
+        stdout = Mock()
+        stdout.read.return_value = (
+            f"{FILE_MARKER}\n"
+            '192.0.2.10 - - [24/Aug/2026:00:00:00 +0000] "GET /llms.txt HTTP/1.1" '
+            '200 123 "-" "GPTBot/1.0"\n'
+            f"{FILE_MARKER}\n"
+            '192.0.2.11 - - [25/Aug/2026:00:00:00 +0000] "GET /robots.txt HTTP/1.1" '
+            '200 123 "-" "GPTBot/1.0"\n'
+        ).encode()
+        stderr = Mock()
+        stderr.read.return_value = b""
+        client = Mock()
+        client.exec_command.return_value = (None, stdout, stderr)
+
+        lines, inspected_files = fetch_matching_lines(client)
+
+        self.assertEqual(inspected_files, 2)
+        self.assertEqual(len(lines.splitlines()), 2)
+        self.assertIsNotNone(parse_log_line(lines.splitlines()[0]))
+
+        command = client.exec_command.call_args.args[0]
+        self.assertIn("for log_file in /var/log/nginx/access.log*", command)
+        self.assertIn("zgrep", command)
+        self.assertIn("grep", command)
+
+    def test_since_filters_by_utc_date(self):
+        before = self.make_request("23/Aug/2026:23:59:59 +0000")
+        at_boundary = self.make_request("24/Aug/2026:00:00:00 +0000")
+
+        self.assertFalse(is_on_or_after(before, parse_since("2026-08-24")))
+        self.assertTrue(is_on_or_after(at_boundary, parse_since("2026-08-24")))
+        self.assertEqual(parse_since("2026-08-24").isoformat(), "2026-08-24")
+
+    def test_duplicate_retrospective_requests_remain_deduplicated(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = ObservationDatabase(Path(directory) / "observations.sqlite3")
+            request = self.make_request()
+
+            self.assertTrue(database.insert(request))
+            self.assertFalse(database.insert(request))
+            self.assertEqual(database.count(), 1)
 
 
 class NetworkVerificationTests(unittest.TestCase):
